@@ -17,7 +17,7 @@ function estConnecteAdmin() {
 
 function redirigerSiNonConnecte() {
     if (!estConnecteAdmin()) {
-        header('Location: /admin/login.php');
+        header('Location: login.php');
         exit;
     }
 }
