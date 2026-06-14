@@ -52,28 +52,28 @@ $randomModel = !empty($allModels) ? $allModels[array_rand($allModels)] : null;
 <section class="section-padding bg-light">
     <div class="container">
         <div class="row text-center">
-            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+            <div class="col-6 col-lg-3 mb-4">
                 <div class="mb-2"><i class="fas fa-user-graduate fa-2x text-primary"></i></div>
                 <h3 class="fw-bold mb-0">
-                    <span class="counter" data-target="250">0</span>+
+                    <span class="counter" data-target="200">0</span>+
                 </h3>
                 <p class="text-muted small">Apprenants formés</p>
             </div>
-            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+            <div class="col-6 col-lg-3 mb-4">
                 <div class="mb-2"><i class="fas fa-trophy fa-2x text-primary"></i></div>
                 <h3 class="fw-bold mb-0">
-                    <span class="counter" data-target="50">0</span>+
+                    <span class="counter" data-target="20">0</span>+
                 </h3>
                 <p class="text-muted small">Récompenses & mentions</p>
             </div>
-            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
-                <div class="mb-2"><i class="fas fa-map-marker-alt fa-2x text-primary"></i></div>
+            <div class="col-6 col-lg-3 mb-4">
+                <div class="mb-2"><i class="fas fa-calendar-check fa-2x text-primary"></i></div>
                 <h3 class="fw-bold mb-0">
-                    <span class="counter" data-target="2">0</span>
+                    <span class="counter" data-target="5">0</span>+
                 </h3>
-                <p class="text-muted small">Campus (Cotonou & Calavi)</p>
+                <p class="text-muted small">Années d'expérience</p>
             </div>
-            <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+            <div class="col-6 col-lg-3 mb-4">
                 <div class="mb-2"><i class="fas fa-smile fa-2x text-primary"></i></div>
                 <h3 class="fw-bold mb-0">
                     <span class="counter" data-target="95">0</span>%

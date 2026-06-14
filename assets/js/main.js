@@ -25,9 +25,35 @@ if (overlay) {
     });
 }
 
+// Gestion du panier
+const PANIER_KEY = 'ff_panier';
+
+function getPanier() {
+    return JSON.parse(localStorage.getItem(PANIER_KEY) || '[]');
+}
+
+function savePanier(panier) {
+    localStorage.setItem(PANIER_KEY, JSON.stringify(panier));
+    mettreAJourBadgePanier();
+}
+
+function ajouterAuPanier(id, type, nom, prix, image) {
+    const panier = getPanier();
+    const index = panier.findIndex(i => i.id == id && i.type === type);
+
+    if (index > -1) {
+        panier[index].quantite += 1;
+    } else {
+        panier.push({ id, type, nom, prix, image, quantite: 1 });
+    }
+
+    savePanier(panier);
+    alert(nom + ' ajouté au panier');
+}
+
 // Mise à jour du badge panier
 function mettreAJourBadgePanier() {
-    const panier = JSON.parse(localStorage.getItem('ff_panier') || '[]');
+    const panier = getPanier();
     const total = panier.reduce((acc, item) => acc + item.quantite, 0);
     const badge = document.getElementById('cartBadge');
     if (badge) {
@@ -38,26 +64,49 @@ function mettreAJourBadgePanier() {
 
 mettreAJourBadgePanier();
 
-// Animation compteurs stats
-const counters = document.querySelectorAll('.stat__number');
-const observer = new IntersectionObserver((entries) => {
+// Animation compteurs stats - se lance seulement quand visible
+function animateCounter(element, target) {
+    let current = 0;
+    const duration = 2000; // 2 secondes pour l'animation
+    const startTime = performance.now();
+    
+    function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        current = Math.floor(progress * target);
+        element.textContent = current;
+        
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        } else {
+            element.textContent = target;
+        }
+    }
+    
+    requestAnimationFrame(update);
+}
+
+// Observer pour lancer l'animation quand les stats deviennent visibles
+const observerOptions = {
+    threshold: 0.5 // Lance l'animation quand 50% de l'élément est visible
+};
+
+const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            const target = entry.target;
-            const end = parseInt(target.getAttribute('data-target'));
-            let current = 0;
-            const step = Math.ceil(end / 50);
-            const timer = setInterval(() => {
-                current += step;
-                if (current >= end) {
-                    current = end;
-                    clearInterval(timer);
-                }
-                target.textContent = current + (target.getAttribute('data-suffix') || '');
-            }, 30);
-            observer.unobserve(target);
+            const counter = entry.target;
+            const target = parseInt(counter.getAttribute('data-target'));
+            animateCounter(counter, target);
+            counterObserver.unobserve(counter); // Ne pas observer plus une fois animé
         }
     });
-}, { threshold: 0.5 });
+}, observerOptions);
 
-counters.forEach(counter => observer.observe(counter));
+// Attendre que le DOM soit prêt pour observer les compteurs
+document.addEventListener('DOMContentLoaded', () => {
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+        counterObserver.observe(counter);
+    });
+});
