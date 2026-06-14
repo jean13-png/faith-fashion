@@ -1,0 +1,190 @@
+:root {
+    --bs-primary: #0D47A1;
+    --bs-primary-rgb: 13, 71, 161;
+    --bs-warning: #FFB300;
+    --bs-warning-rgb: 255, 179, 0;
+    --dark-blue: #0A2F6D;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #333;
+    overflow-x: hidden;
+}
+
+html, body {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+/* Custom Utilities */
+.text-primary { color: var(--bs-primary) !important; }
+.bg-primary { background-color: var(--bs-primary) !important; }
+.text-warning { color: var(--bs-warning) !important; }
+.bg-warning { background-color: var(--bs-warning) !important; }
+
+/* Map custom styling */
+#map {
+    min-height: 400px;
+}
+
+/* Prevent horizontal overflow on all elements */
+img,
+table,
+td,
+blockquote,
+code,
+pre,
+textarea,
+input,
+select {
+    max-width: 100%;
+}
+
+/* Make sure containers don't overflow */
+.container,
+.container-fluid {
+    padding-right: var(--bs-gutter-x, 1.5rem);
+    padding-left: var(--bs-gutter-x, 1.5rem);
+}
+
+/* Fix potential overflow issues */
+.row {
+    margin-right: calc(-0.5 * var(--bs-gutter-x, 1.5rem));
+    margin-left: calc(-0.5 * var(--bs-gutter-x, 1.5rem));
+}
+
+/* Ensure navbar doesn't cause overflow */
+.navbar {
+    overflow-x: hidden;
+}
+
+.btn-primary {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    padding: 0.8rem 2rem;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-blue);
+    border-color: var(--dark-blue);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(13, 71, 161, 0.2);
+}
+
+.btn-warning {
+    background-color: var(--bs-warning);
+    border-color: var(--bs-warning);
+    color: #fff;
+    padding: 0.8rem 2rem;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+    background-color: #e6a100;
+    border-color: #e6a100;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 179, 0, 0.2);
+}
+
+.btn-outline-primary {
+    color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    border-width: 2px;
+    padding: 0.8rem 2rem;
+    font-weight: 700;
+    border-radius: 50px;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, rgba(13, 71, 161, 0.95) 0%, rgba(21, 101, 192, 0.8) 100%), url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+    position: relative;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+}
+
+/* Sections */
+.section-padding {
+    padding: 80px 0;
+}
+
+.section-title {
+    position: relative;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+    font-weight: 800;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background-color: var(--bs-warning);
+}
+
+.section-title.text-center::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Navbar */
+.navbar-nav .nav-link {
+    color: #444;
+    transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--bs-primary);
+}
+
+/* Badge */
+.badge-fashion {
+    background-color: var(--bs-warning);
+    color: white;
+    padding: 0.5em 1em;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}

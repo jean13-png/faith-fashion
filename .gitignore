@@ -1,0 +1,21 @@
+# Fichiers sensibles
+config.php
+includes/config.php
+*.env
+.env.local
+
+# Dépendances (s'il y en a)
+vendor/
+node_modules/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Sauvegardes
+*.bak
+*.tmp
+*.swp
