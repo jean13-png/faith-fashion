@@ -87,7 +87,7 @@ $randomModel = !empty($allModels) ? $allModels[array_rand($allModels)] : null;
 <!-- Features Section -->
 <section class="section-padding bg-white">
     <div class="container">
-        <div class="row text-center mb-5">
+        <div class="row text-center mb-2">
             <div class="col-lg-8 mx-auto">
                 <h2 class="section-title text-center">Pourquoi choisir Faith Fashion ?</h2>
                 <p class="text-muted">Une école moderne pour des résultats concrets.</p>

@@ -1,8 +1,8 @@
 <?php
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '632562');
-define('DB_NAME', 'faith_fashion');
+define('DB_HOST', 'sql208.infinityfree.com');
+define('DB_USER', 'if0_42183219');
+define('DB_PASS', 'JvV4tjQENl');
+define('DB_NAME', 'if0_42183219_faith_fashion_db');
 
 try {
     $pdo = new PDO(

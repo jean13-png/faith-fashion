@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $reference = 'FF' . strtoupper(substr(md5(uniqid()), 0, 8));
         
         // Insérer la commande
-        $stmt = $pdo->prepare("INSERT INTO commandes (reference, client_nom, client_email, client_telephone, client_adresse, total, mode_paiement) VALUES (?, ?, ?, ?, ?, ?, ?)");
+        $stmt = $pdo->prepare("INSERT INTO commandes (reference, nom_client, email_client, telephone_client, adresse_livraison, total, type, id_item) VALUES (?, ?, ?, ?, ?, ?, 'produit', 0)");
         
         // Récupérer le total depuis le panier (JS stocké dans localStorage, on pourrait améliorer ça, mais pour l'instant...)
         // Note: Dans un vrai projet, il faudrait récupérer le total côté serveur pour plus de sécurité
@@ -26,8 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_POST['email'],
             $_POST['telephone'],
             $_POST['adresse'],
-            $total,
-            $_POST['paiement']
+            $total
         ]);
         
         $commande_id = $pdo->lastInsertId();

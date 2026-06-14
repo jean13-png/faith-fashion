@@ -3,8 +3,15 @@ require_once 'includes/db.php';
 include 'includes/header.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $stmt = $pdo->prepare("INSERT INTO candidatures (nom, email, telephone, diplome, message) VALUES (?, ?, ?, ?, ?)");
-    $stmt->execute([$_POST['nom'], $_POST['email'], $_POST['telephone'], $_POST['diplome'], $_POST['message']]);
+    $stmt = $pdo->prepare("INSERT INTO candidatures (nom_complet, email, telephone, ville, niveau_diplome, motivation) VALUES (?, ?, ?, ?, ?, ?)");
+    $stmt->execute([
+        $_POST['nom'], 
+        $_POST['email'], 
+        $_POST['telephone'], 
+        'Non renseigné', 
+        $_POST['diplome'], 
+        $_POST['message']
+    ]);
     $success = "Candidature soumise avec succès ! Notre équipe vous contactera sous peu.";
 }
 ?>

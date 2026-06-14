@@ -15,21 +15,8 @@ redirigerSiNonConnecte();
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body class="d-flex flex-column min-vh-100">
-    <!-- Admin Header -->
-    <header class="bg-primary text-white py-3 shadow">
-        <div class="container d-flex justify-content-between align-items-center">
-            <div class="d-flex align-items-center">
-                <h3 class="fw-bold mb-0">FAITH <span class="text-warning">FASHION</span></h3>
-                <span class="ms-3 text-white-50 d-none d-md-inline">| Espace d'Administration</span>
-            </div>
-            <div class="d-flex align-items-center">
-                <span class="me-3"><i class="fas fa-user-circle me-1"></i> Administrateur</span>
-                <a href="logout.php" class="btn btn-outline-light btn-sm rounded-pill"><i class="fas fa-sign-out-alt me-1"></i> Déconnexion</a>
-            </div>
-        </div>
-    </header>
+    <?php include 'header.php'; ?>
 
-    <!-- Main Content -->
     <main class="flex-grow-1 py-5 bg-light">
         <div class="container">
             <h1 class="fw-bold mb-5 text-primary">Tableau de bord</h1>
@@ -80,7 +67,7 @@ redirigerSiNonConnecte();
                         <div class="card-body p-4">
                             <div class="d-flex justify-content-between align-items-start">
                                 <div>
-                                    <h5 class="fw-bold mb-1 text-muted">Messages Non Lus</h5>
+                                    <h5 class="fw-bold mb-1 text-muted">Messages Non lus</h5>
                                     <h1 class="fw-bold text-danger mb-0"><?= $stats['messages'] ?></h1>
                                 </div>
                                 <div class="bg-danger-subtle p-3 rounded-circle">
@@ -113,13 +100,13 @@ redirigerSiNonConnecte();
                     <h4 class="fw-bold mb-4">Actions Rapides</h4>
                     <div class="row g-3">
                         <div class="col-md-3">
-                            <a href="#" class="btn btn-outline-primary w-100 rounded-pill py-3"><i class="fas fa-users me-2"></i> Gérer les Candidatures</a>
+                            <a href="candidatures.php" class="btn btn-outline-primary w-100 rounded-pill py-3"><i class="fas fa-users me-2"></i> Gérer les Candidatures</a>
                         </div>
                         <div class="col-md-3">
-                            <a href="#" class="btn btn-outline-primary w-100 rounded-pill py-3"><i class="fas fa-box me-2"></i> Gérer les Commandes</a>
+                            <a href="commandes.php" class="btn btn-outline-primary w-100 rounded-pill py-3"><i class="fas fa-box me-2"></i> Gérer les Commandes</a>
                         </div>
                         <div class="col-md-3">
-                            <a href="#" class="btn btn-outline-primary w-100 rounded-pill py-3"><i class="fas fa-book me-2"></i> Gérer les Formations</a>
+                            <a href="formations.php" class="btn btn-outline-primary w-100 rounded-pill py-3"><i class="fas fa-book me-2"></i> Gérer les Formations</a>
                         </div>
                         <div class="col-md-3">
                             <a href="../index.php" class="btn btn-outline-secondary w-100 rounded-pill py-3"><i class="fas fa-home me-2"></i> Aller au Site</a>
